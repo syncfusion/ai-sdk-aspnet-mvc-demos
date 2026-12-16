@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+.vs/
+*.user
+node_modules/
+package-lock.json
+/SyncfusionLicense.txt
+artifacts/
+test-results/
+playwright-report/
+aspnetcore-net8/
+aspnetcore-net8.zip
+.env

@@ -1,0 +1,3 @@
+# Vendored EJ2 files are pinned by integrity hashes in the page: git must never change a byte (no CRLF conversion).
+wwwroot/scripts/** -text
+wwwroot/styles/** -text
