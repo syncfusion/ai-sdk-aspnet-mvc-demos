@@ -140,6 +140,8 @@ function renderOptions(options) {
     }
     options.apply(values);
     status.textContent = "Applied. The next request uses these settings; the conversation is unchanged.";
+    // The Settings overlay (desktop) closes on this; on narrow screens Settings is a tab and stays.
+    form.dispatchEvent(new CustomEvent("sample-options-applied", { bubbles: true }));
   });
   const stopFollowing = onModelOptionsChange(() => {
     const shared = getModelOptions();

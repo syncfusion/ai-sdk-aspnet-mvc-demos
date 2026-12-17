@@ -147,6 +147,10 @@ export function createSamplePage(sample) {
     if (target instanceof Element && (overlay.contains(target) || optionsButton.contains(target) || target.closest('.e-popup, .e-dialog'))) return;
     setOverlay(false);
   };
+  const onApplied = () => {
+    setOverlay(false);
+    optionsButton.focus();
+  };
   const onKey = (event) => {
     if (event.key === 'Escape') {
       setOverlay(false);
@@ -160,9 +164,11 @@ export function createSamplePage(sample) {
     if (open) {
       document.addEventListener('pointerdown', onOutside, true);
       document.addEventListener('keydown', onKey);
+      document.addEventListener("sample-options-applied", onApplied);
     } else {
       document.removeEventListener('pointerdown', onOutside, true);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener("sample-options-applied", onApplied);
     }
   }
   optionsButton.addEventListener('click', () => setOverlay(overlay.hidden));
