@@ -114,7 +114,13 @@ export function createPages(bank, go) {
     const layout = h('div', 'bk-send');
     const tiles = h('div', 'bk-recipients', null, { role: 'radiogroup', 'aria-label': 'Recent recipients' });
     const paintTiles = () =>
-      tiles.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === selectedContact)));
+      tiles.querySelectorAll('button').forEach((b, i, all) => {
+        const on = b.dataset.id === selectedContact;
+        b.setAttribute('aria-checked', String(on));
+        // Roving tabindex: the chosen tile (or the first, when none is chosen) is the one Tab stops on.
+        const stop = on || (i === 0 && ![...all].some((t) => t.dataset.id === selectedContact));
+        b.tabIndex = stop ? 0 : -1;
+      });
     const fresh = h('button', 'bk-recipient', null, { type: 'button', role: 'radio', 'data-id': '' });
     fresh.append(h('span', 'bk-recipient__add', '+', { 'aria-hidden': 'true' }), h('span', 'bk-recipient__name', 'New Contact'), h('span', 'bk-recipient__sub', 'Add details'));
     tiles.append(fresh);
@@ -149,6 +155,20 @@ export function createPages(bank, go) {
     amount.value = draft.amount;
     note.value = draft.note;
     paintTiles();
+    // Arrow keys move the choice along the row (radio-group pattern); Tab leaves the group for the form fields.
+    tiles.addEventListener('keydown', (e) => {
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      const all = [...tiles.querySelectorAll('button[data-id]')];
+      const at = all.findIndex((t) => t === document.activeElement);
+      if (at < 0 || !(e.key in keys || e.key === 'Home' || e.key === 'End')) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : Math.min(all.length - 1, Math.max(0, at + keys[e.key]));
+      selectedContact = all[next].dataset.id ?? '';
+      status.textContent = '';
+      paintRecipient(false);
+      paintTiles();
+      all[next].focus();
+    });
     tiles.addEventListener('click', (e) => {
       const tile = e.target.closest('button[data-id]');
       if (!tile) return;

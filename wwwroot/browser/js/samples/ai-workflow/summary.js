@@ -177,7 +177,7 @@ export function createSummary(opts = {}) {
       endedAt = performance.now();
       if (!sawReview) setStep(1, 'skipped', 'Not needed');
       else if (steps[1].status === 'active') setStep(1, 'failed', 'Stopped');
-      setStep(2, result === 'completed' && answered ? 'completed' : result === 'failed' ? 'failed' : 'pending', result === 'stopped' ? 'Stopped' : '');
+      setStep(2, result === 'completed' && answered ? 'completed' : result === 'failed' ? 'failed' : result === 'stopped' ? 'skipped' : 'pending', result === 'stopped' ? 'Stopped' : '');
       setStatus(result);
     },
     reset() {
