@@ -12,6 +12,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AI SDK Samples | Syncfusion AI SDK Sample Browser</title>
+    <script>
+      // Behind a path base (e.g. /aspnetmvc) root-relative fetches must keep the prefix. No-op at "/".
+      (() => { const base = '@Url.Content("~/").TrimEnd('/')'; if (!base) return; const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' && u[0] === '/' && u[1] !== '/' ? base + u : u, o); })();
+    </script>
     @* Shown when an EJ2 file fails to load (usually a failed integrity check); plain text only, no EJ2 needed. *@
     <script>
         window.sfLoadFailed = function (file, expected) {
