@@ -14,7 +14,12 @@
     <title>AI SDK Samples | Syncfusion AI SDK Sample Browser</title>
     <script>
       // Behind a path base (e.g. /aspnetmvc) root-relative fetches must keep the prefix. No-op at "/".
-      (() => { const base = '@Url.Content("~/").TrimEnd('/')'; if (!base) return; const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' && u[0] === '/' && u[1] !== '/' ? base + u : u, o); })();
+      (() => { const base = '@Url.Content("~/").TrimEnd('/')'; if (!base) return; const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' && u[0] === '/' && u[1] !== '/' ? base + u : u, o); 
+        // Hosted under a path base, Home leaves for the shared landing page at the site root, like the other platforms.
+        const retarget = () => document.querySelectorAll('.app-header__brand[href="#/"], .sample-nav__back[href="#/"]').forEach((a) => a.setAttribute('href', '/'));
+        retarget();
+        new MutationObserver(retarget).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+      })();
     </script>
     @* Shown when an EJ2 file fails to load (usually a failed integrity check); plain text only, no EJ2 needed. *@
     <script>
