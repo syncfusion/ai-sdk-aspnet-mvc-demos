@@ -1,0 +1,61 @@
+@using AiSdkSampleBrowser.Services
+@inject Ej2Assets Assets
+@{
+    var expected = Assets.Expected();
+    string Want(string file) => expected.TryGetValue(file, out var hash) ? hash : "unknown";
+    // EJ2 JavaScript 100.2.1, vendored from the Syncfusion.EJ2.JavaScript package so the EJ2 files are not fetched from a CDN (Google Fonts is still loaded, as in the TypeScript browser).
+    var license = (string?)ViewData["SyncfusionLicense"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI SDK Samples | Syncfusion AI SDK Sample Browser</title>
+    <script>
+      // Behind a path base (e.g. /aspnetmvc) root-relative fetches must keep the prefix. No-op at "/".
+      (() => { const base = '@Url.Content("~/").TrimEnd('/')'; if (!base) return; const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' && u[0] === '/' && u[1] !== '/' ? base + u : u, o); })();
+    </script>
+    @* Shown when an EJ2 file fails to load (usually a failed integrity check); plain text only, no EJ2 needed. *@
+    <script>
+        window.sfLoadFailed = function (file, expected) {
+            var host = document.getElementById('sf-load-error');
+            if (!host) {
+                host = document.createElement('div');
+                host.id = 'sf-load-error';
+                host.setAttribute('role', 'alert');
+                host.style.cssText = 'font:14px/1.5 sans-serif;max-width:640px;margin:48px auto;padding:16px;border:1px solid #c00;color:#600;background:#fff5f5';
+                (document.body || document.documentElement).appendChild(host);
+            }
+            var line = document.createElement('p');
+            line.textContent = 'Could not load ' + file + ' (vendored hash ' + expected + '). The browser rejected it or it is missing. '
+                + 'The usual cause is a vendored EJ2 file whose line endings were converted (CRLF) by git, or a stale bin/obj or browser cache.';
+            host.appendChild(line);
+            var fix = document.createElement('p');
+            fix.textContent = 'Fix: ' + @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Ej2Assets.Remedy));
+            host.appendChild(fix);
+        };
+    </script>
+    <link rel="icon" type="image/svg+xml" href="@Url.Content("~/browser/favicon.svg")" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" id="ej2-light" href="@Url.Content("~/styles/material3.css")" integrity="@Assets.Integrity("styles/material3.css")" crossorigin="anonymous" onerror="sfLoadFailed('styles/material3.css', '@Want("styles/material3.css")')" />
+    <link rel="stylesheet" id="ej2-dark" href="@Url.Content("~/styles/material3-dark.css")" integrity="@Assets.Integrity("styles/material3-dark.css")" crossorigin="anonymous" media="not all" onerror="sfLoadFailed('styles/material3-dark.css', '@Want("styles/material3-dark.css")')" />
+    <link rel="stylesheet" href="@Url.Content("~/browser/main.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/browser/shell.css")" />
+    @* One bundle with every EJ2 package on the global `ej` (44 MB); it must load before the app modules. *@
+    <script src="@Url.Content("~/scripts/ej2.min.js")" integrity="@Assets.Integrity("scripts/ej2.min.js")" crossorigin="anonymous" onerror="sfLoadFailed('scripts/ej2.min.js', '@Want("scripts/ej2.min.js")')"></script>
+    @if (!string.IsNullOrWhiteSpace(license))
+    {
+        <script>
+            if (globalThis.ej?.base?.registerLicense) {
+                ej.base.registerLicense(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(license)));
+            }
+        </script>
+    }
+</head>
+<body>
+    @RenderBody()
+</body>
+</html>

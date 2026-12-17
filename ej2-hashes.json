@@ -1,0 +1,5 @@
+{
+  "scripts/ej2.min.js": "sha384-R+VYFwa9hZdNV+zlyYmFYxUzHLkFHOxKMXfSk7uGgGSQojk9h2v18htjsKcU8HuX",
+  "styles/material3.css": "sha384-AF0YppK1g2mbfYQgeE1XwiLV/nF5pWpTZkdaoJ8LYT6d5RUmUuNotM1bzJZY5471",
+  "styles/material3-dark.css": "sha384-PsFgXQYQXNP5THfszbUvOojfjt58y/tDrHEzNFbZUnFgCOskrVJtMEy2WAwm08T+"
+}

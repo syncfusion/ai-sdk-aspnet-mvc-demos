@@ -1,0 +1,19 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Include="Syncfusion.Licensing" Version="*" />
+    <PackageReference Include="Syncfusion.AI.Contract" Version="*" />
+    <PackageReference Include="Syncfusion.AI.Core" Version="*" />
+    <PackageReference Include="Syncfusion.AI.Providers" Version="*" />
+    <PackageReference Include="Syncfusion.AI.Governance" Version="*" />
+    <PackageReference Include="Syncfusion.AI.Diagnostics" Version="*" />
+    <PackageReference Include="Syncfusion.Telemetry" Version="*" />
+    <!-- The Code tab shows the real source: these files are embedded and served by SourceCatalog. -->
+    <EmbeddedResource Include="Browser/**/*.cs" LogicalName="BrowserSource/Browser/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Controllers/*.cs" LogicalName="BrowserSource/Controllers/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Views/Home/Index.cshtml" LogicalName="BrowserSource/Views/Home/Index.cshtml" />
+    <EmbeddedResource Include="Views/Shared/_Layout.cshtml" LogicalName="BrowserSource/Views/Shared/_Layout.cshtml" />
+    <EmbeddedResource Include="Views/_ViewStart.cshtml" LogicalName="BrowserSource/Views/_ViewStart.cshtml" />
+    <EmbeddedResource Include="Program.cs" LogicalName="BrowserSource/Program.cs" />
+    <EmbeddedResource Include="wwwroot/browser/js/**/*.js" LogicalName="BrowserSource/wwwroot/browser/js/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
