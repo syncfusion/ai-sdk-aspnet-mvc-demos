@@ -22,7 +22,7 @@ app.Services.GetRequiredService<Ej2Assets>().Check(app.Logger);
 // Hosted behind a reverse proxy under a sub-path (for example /aspnetmvc): PathBase env var, X-Forwarded-* from the proxy. Unset locally.
 if (app.Configuration["PathBase"] is { Length: > 0 } pathBase) app.UsePathBase(pathBase);
 app.UseForwardedHeaders(CreateForwardedHeaders());
-// Revalidate (ETag) the Sample Browser files, so a branch switch shows the files of the branch on the next plain reload.
+// Revalidate (ETag) the samples' files, so a branch switch shows the files of the branch on the next plain reload.
 app.UseStaticFiles(new StaticFileOptions
 {
     OnPrepareResponse = context =>

@@ -7,7 +7,7 @@ import { createElement } from './dom.js';
 import { isTab, normalizeTab, replaceRoute, startRouter } from './router.js';
 import { findSample } from './samples.js';
 import { isOnline, onConnectionChange, refreshConnection } from './sdk/model-mode.js';
-const TITLE = "Syncfusion AI SDK Sample Browser";
+const TITLE = "Syncfusion AI SDK ASP.NET MVC Samples";
 const TAB_TITLES = {
   app: "App",
   demo: "Demo",
