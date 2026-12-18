@@ -2,7 +2,7 @@ import { modelOptionFields } from '../../components/options.js';
 import { PROVIDER_KINDS, getModelOptions } from '../../sdk/model-mode.js';
 
 /** The request every test sends. It is fixed text, not a chat box. The server runs exactly this prompt. */
-export const PROMPT = 'Explain cloud computing in simple terms.';
+export const PROMPT = 'Draft a polite reply to a customer whose order arrived late, and offer a refund or a replacement.';
 
 /** Attempts per model call, the first included. 1 means no retry. Bounded: there is no unbounded retry. */
 export const RETRY = { maxAttempts: 1, initialDelayMs: 450, maxDelayMs: 2000 };
