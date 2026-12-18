@@ -8,9 +8,8 @@ public sealed class HomeController : Controller
     public IActionResult Index()
     {
         var licensePath = Path.Combine(Directory.GetCurrentDirectory(), "SyncfusionLicense.txt");
-        ViewData["SyncfusionLicense"] = System.IO.File.Exists(licensePath)
-            ? System.IO.File.ReadAllText(licensePath).Trim()
-            : null;
+        ViewData["SyncfusionLicense"] = Environment.GetEnvironmentVariable("SYNCFUSION_LICENSE_KEY")
+            ?? (System.IO.File.Exists(licensePath) ? System.IO.File.ReadAllText(licensePath).Trim() : null);
         return View();
     }
 }
