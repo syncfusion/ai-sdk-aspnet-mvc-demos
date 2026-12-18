@@ -24,7 +24,7 @@ public sealed class ModelsFallbackModule : ISampleModule
     public string Id => "models-fallback";
 
     /// <summary>The request every test sends: fixed text, not a chat box.</summary>
-    public const string Prompt = "Explain cloud computing in simple terms.";
+    public const string Prompt = "Draft a polite reply to a customer whose order arrived late, and offer a refund or a replacement.";
 
     public const string Instructions = "You are a helpful assistant. Answer in two short sentences, in plain words.";
 

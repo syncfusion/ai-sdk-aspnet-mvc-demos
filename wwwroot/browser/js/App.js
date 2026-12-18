@@ -96,8 +96,9 @@ function App(root) {
       dropPage();
       currentPage = createSamplePage(sample);
       pageHost.append(currentPage.element);
-      main.replaceChildren(sampleArea);
-    } else if (!sampleArea.isConnected) main.replaceChildren(sampleArea);
+    }
+    // Only the page is replaced when the sample changes; the nav stays in place, so nothing around it redraws.
+    if (!sampleArea.isConnected) main.replaceChildren(sampleArea);
     nav.setActive(sample.id);
     setDrawer(false);
     currentPage.show(tab, sub);
