@@ -3,7 +3,8 @@ using Syncfusion.Licensing;
 
 var builder = WebApplication.CreateBuilder(args);
 var licensePath = Path.Combine(Directory.GetCurrentDirectory(), "SyncfusionLicense.txt");
-var licenseKey = File.Exists(licensePath) ? File.ReadAllText(licensePath).Trim() : null;
+// SYNCFUSION_LICENSE_KEY (hosted) wins over SyncfusionLicense.txt (local), so the key never has to be baked into an image.
+var licenseKey = Environment.GetEnvironmentVariable("SYNCFUSION_LICENSE_KEY") ?? (File.Exists(licensePath) ? File.ReadAllText(licensePath).Trim() : null);
 if (!string.IsNullOrWhiteSpace(licenseKey))
     SyncfusionLicenseProvider.RegisterLicense(licenseKey);
 // No request carries more than a prompt, a few options or a key: larger bodies get 413.
