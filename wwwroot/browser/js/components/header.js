@@ -1,7 +1,7 @@
 import { Button } from '../ej2.js';
 import { DropDownButton } from '../ej2.js';
 import { createElement } from '../dom.js';
-import { getConnection, isProxyReachable, onConnectionChange } from '../sdk/model-mode.js';
+import { getConnection, isProxyReachable, onConnectionChange, isOnline } from '../sdk/model-mode.js';
 import { onThemeChange, setTheme, themeChoice } from '../theme.js';
 import { openAiSettings } from './ai-settings.js';
 import { icon } from './icons.js';
@@ -79,9 +79,19 @@ function createHeader() {
   const provider = new Button({ cssClass: "e-primary app-header__provider", enableHtmlSanitizer: false });
   provider.appendTo(providerEl);
   providerEl.addEventListener("click", () => void openAiSettings());
+  // Online the provider is fixed: the header shows the connection status only, no button.
+  const statusEl = createElement("span", { className: "app-header__chip is-live", attrs: { role: "status" } });
   const paintProvider = () => {
     const c = getConnection();
     const reachable = isProxyReachable();
+    const online = isOnline();
+    providerEl.style.display = online ? "none" : "";
+    statusEl.style.display = online ? "" : "none";
+    if (online) {
+      statusEl.classList.toggle("is-live", c.connected);
+      statusEl.replaceChildren(...(c.connected ? [icon("check", 16), `${c.provider} connected`] : [reachable ? "Connecting…" : "AI service unavailable"]));
+      return;
+    }
     provider.disabled = !reachable;
     providerEl.title = reachable ? "" : "Start the ASP.NET Core app to connect a provider.";
     providerEl.classList.toggle("is-connected", c.connected);
@@ -90,7 +100,7 @@ function createHeader() {
     if (reachable) providerEl.title = label;
     provider.content = c.connected ? html(icon("check", 16), createElement("span", { text: `${c.provider} connected` }), icon("expand_more", 16)) : html(icon("plug", 18), createElement("span", { text: "Connect AI provider" }));
   };
-  element.append(brand, themeButton, providerEl);
+  element.append(brand, themeButton, providerEl, statusEl);
   paintTheme();
   paintProvider();
   const offTheme = onThemeChange(paintTheme);
