@@ -52,6 +52,7 @@ export function createSummary(opts = {}) {
   let ticker;
   let counts;
   let tokenSum;
+  let tokensIn = 0;
   let steps;
   let activity = 'Waiting for a prompt';
 
@@ -60,6 +61,7 @@ export function createSummary(opts = {}) {
     startedAt = endedAt = heldMs = reviewOpenAt = 0;
     counts = { run: 0, approved: 0, declined: 0, expired: 0 };
     tokenSum = undefined;
+    tokensIn = 0;
     steps = STEPS.map((label) => ({ label, status: 'pending', detail: '', ms: undefined }));
     activity = 'Waiting for a prompt';
   };
@@ -81,7 +83,7 @@ export function createSummary(opts = {}) {
     chip.dataset.status = status;
     duration.textContent = status === 'idle' ? '—' : seconds(elapsed());
     tools.textContent = status === 'idle' ? '—' : `${counts.run} run · ${counts.approved} approved · ${counts.declined} declined${counts.expired ? ` · ${counts.expired} expired` : ''}`;
-    tokens.textContent = tokenSum === undefined ? '—' : `${tokenSum.toLocaleString('en-US')} total`;
+    tokens.textContent = tokenSum === undefined ? '—' : `${tokenSum.toLocaleString('en-US')} total (${tokensIn.toLocaleString('en-US')} in · ${(tokenSum - tokensIn).toLocaleString('en-US')} out)`;
     activityLine.textContent = activity;
     stopButton.hidden = !(status === 'running' || status === 'awaiting');
     list.replaceChildren(
@@ -104,6 +106,7 @@ export function createSummary(opts = {}) {
   const addTokens = (i, o) => {
     if (i === null || i === undefined) return;
     tokenSum = (tokenSum ?? 0) + i + (o ?? 0);
+    tokensIn += i;
   };
   reset();
   setStatus('idle');
