@@ -106,7 +106,7 @@ public sealed class ProviderSession(IConfiguration configuration, IHttpContextAc
             Name = SessionName, ModelId = "demo", ApiKey = token, Endpoint = new Uri(OnlineUrl + "/api/ai-sdk/v1"),
             HttpClient = new HttpClient(new VisitorIdHandler(accessor))
         };
-        return new ModelAccess(provider, new SessionInfo("OpenAI", "openai", "", ""));
+        return new ModelAccess(provider, new SessionInfo("AI", "openai", "", ""));
     }
 
     private string? Env(string name) => string.IsNullOrWhiteSpace(configuration[name]) ? null : configuration[name];
