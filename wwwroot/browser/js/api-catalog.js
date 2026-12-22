@@ -4,8 +4,8 @@
  * A sample's API tab lists the entries whose `match` is found in that sample's own source (its C# and JavaScript
  * files), so the list follows the code instead of being kept by hand.
  */
-const UG = 'https://sf-ai-sdk-ug-docs.pages.dev/dotnet';
-const page = (assembly, symbol) => `${UG}/api/${assembly}/${symbol}/`;
+// Latest API reference: one DocFX page per type, named <namespace>.<type>.html.
+const page = (assembly, symbol) => `https://help.syncfusion.com/cr/aisdk/${assembly}.${symbol}.html`;
 const CORE = 'Syncfusion.AI.Core';
 const CONTRACT = 'Syncfusion.AI.Contract';
 const PROVIDERS = 'Syncfusion.AI.Providers';
@@ -33,13 +33,12 @@ export const API_CATALOG = [
   entry('OutputSchema', 'Class', CORE, /\bOutput\.(Object|Array|Json|Choice|Text)\b|\bOutputSchema\b/, 'The shape a run must answer in. The runner validates it and repairs it once.'),
   entry('PartialOutputEvent', 'Record', CONTRACT, /\b(PartialOutput|Element)Event\b/, 'A snapshot of the structured answer so far, or one finished array item.'),
   entry('ResumeRequest', 'Record', CORE, /\bResumeRequest\b/, 'The decision on a paused tool call: approved or denied, who decided and an edited input.'),
-  entry('RunUpdate', 'Record', CORE, /\bRunUpdate\b|\bRunUpdateEventKinds\b/, 'One event of a streaming run, with its event kind and payload.'),
+  entry('RunUpdate', 'Record', CONTRACT, /\bRunUpdate\b|\bRunUpdateEventKinds\b/, 'One event of a streaming run, with its event kind and payload.'),
   entry('ContractTool', 'Class', CONTRACT, /\bContractTool\.Create\b|\bToolDeclaration\b/, 'Declares a tool: name, description, JSON input schema and whether it needs approval.'),
   entry('ModelCallSettings', 'Record', CONTRACT, /\bModelCallSettings\b/, 'Temperature and maximum output tokens for the model calls of a run.'),
   entry('ModelRetryOptions', 'Record', CORE, /\bModelRetryOptions\b/, 'How many times and how long a failing model call is retried before the run fails.'),
   entry('RouteInProcessEngine', 'Class', CORE, /new RouteInProcessEngine\(/, 'Picks a provider for each call and falls back to the next one when it fails.'),
   entry('RouteProvider', 'Record', CORE, /\bRouteProvider\b/, 'One provider and model the router may choose.'),
-  entry('RunTelemetry', 'Class', CORE, /\bRunTelemetry\b/, 'Receives the spans and metrics of a run.'),
   entry('RunRecord', 'Record', CONTRACT, /\bRunRecord\b/, 'The record of one run: messages, spans, status, tokens and failure reason.'),
   entry('RunSpan', 'Record', CONTRACT, /\bRunSpan\b/, 'One step of a run: a model call, a tool call or a router hop, with timing and tokens.'),
   entry('ModelTurn', 'Record', CONTRACT, /\bModelTurn\b|\bModelChunk\b/, 'What one model call returns: text, tool calls and token counts.'),
