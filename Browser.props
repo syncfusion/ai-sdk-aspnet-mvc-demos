@@ -1,5 +1,7 @@
 <Project>
   <ItemGroup>
+    <!-- Provides the <ejs-scripts> tag helper; the controls still load from wwwroot/scripts. -->
+    <PackageReference Include="Syncfusion.EJ2.AspNet.Core" Version="36.1.28" />
     <PackageReference Include="Syncfusion.Licensing" Version="*" />
     <PackageReference Include="Syncfusion.AI.Contract" Version="*" />
     <PackageReference Include="Syncfusion.AI.Core" Version="*" />
