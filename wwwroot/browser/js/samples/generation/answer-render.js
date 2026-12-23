@@ -1,7 +1,7 @@
 import { createElement } from '../../dom.js';
 
 /**
- * A small Markdown renderer for streamed model text: paragraphs, bullet and numbered lists, pipe tables, fenced code
+ * A small Markdown renderer for streamed model text: paragraphs, bullet and numbered lists, pipe tables, `#` headings, fenced code
  * blocks (a `mermaid` fence is shown as diagram source), inline code and bold. Every node is built from text, so model
  * output is never parsed as HTML. Unclosed constructs (a code fence that is still arriving) render as far as they have arrived.
  */
@@ -95,6 +95,14 @@ export function renderAnswer(target, markdown) {
       for (i += 2; i < lines.length && TABLE_ROW.test(lines[i]); i++) rows.push(cells(lines[i]));
       i--;
       blocks.push(table(rows));
+      continue;
+    }
+    const heading = /^\s*(#{1,4})\s+(.*)$/.exec(line);
+    if (heading) {
+      flush();
+      const h = createElement(`h${heading[1].length + 2}`, { className: 'gen-answer__heading' });
+      inline(h, heading[2]);
+      blocks.push(h);
       continue;
     }
     const item = /^\s*(?:([-*])|(\d+)\.)\s+(.*)$/.exec(line);
