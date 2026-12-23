@@ -1,4 +1,4 @@
-import { loadBarcode, loadCharts } from '../../ej2.js';
+import { surfaceElement } from './a2ui-components.js';
 import { dollars, facts, formatCents, h, plainDate } from './dom.js';
 
 const STATUS_TEXT = {
@@ -23,48 +23,6 @@ const row = (name, sub, amount, credit = false) => {
   li.append(main, h('span', credit ? 'bk-row__amount is-credit' : 'bk-row__amount', amount));
   return li;
 };
-
-/** The spending bar chart: an EJ2 column chart, loaded on first use. A text list of the same numbers is there for screen readers. */
-function chart(groups) {
-  const host = h('div', 'bk-chart');
-  const data = groups.map((g) => ({ x: g.key, y: Math.abs(g.amount) }));
-  loadCharts()
-    .then((charts) => {
-      if (!host.isConnected && !host.parentNode) return;
-      charts.Chart.Inject(charts.ColumnSeries, charts.Category, charts.Tooltip, charts.DataLabel);
-      new charts.Chart({
-        height: '240px',
-        background: 'transparent',
-        primaryXAxis: { valueType: 'Category', majorGridLines: { width: 0 }, labelIntersectAction: 'Rotate45' },
-        primaryYAxis: { labelFormat: '${value}', lineStyle: { width: 0 } },
-        series: [
-          {
-            type: 'Column',
-            dataSource: data,
-            xName: 'x',
-            yName: 'y',
-            name: 'Spent',
-            cornerRadius: { topLeft: 4, topRight: 4 },
-            marker: { dataLabel: { visible: true, position: 'Top', format: '${value}' } }
-          }
-        ],
-        tooltip: { enable: true, format: '${point.x}: $${point.y}' },
-        legendSettings: { visible: false }
-      }).appendTo(host);
-    })
-    .catch(() => host.replaceChildren(h('p', 'bk-muted', 'The chart could not be loaded. The numbers are listed below.')));
-  return host;
-}
-
-function qr(value) {
-  const host = h('div', 'bk-qr');
-  loadBarcode()
-    .then((barcode) => {
-      new barcode.QRCodeGenerator({ width: '180px', height: '180px', value, displayText: { visibility: false } }).appendTo(host);
-    })
-    .catch(() => host.replaceChildren(h('p', 'bk-muted', 'The QR code could not be loaded.')));
-  return host;
-}
 
 /** One builder per server `card` type. `data` is the tool's own result (amounts in dollars) except bank-account (cents). */
 const BUILDERS = {
@@ -92,7 +50,7 @@ const BUILDERS = {
     }
     const list = h('ul', 'wf-sr-only');
     for (const g of groups) list.append(h('li', '', `${g.key}: ${dollars(Math.abs(g.amount))}`));
-    root.append(chart(groups), list);
+    root.append(surfaceElement({ component: 'Chart', data: groups.map((g) => ({ x: g.key, y: Math.abs(g.amount) })) }), list);
     return root;
   },
   'bank-spending-compare': (data) => {
@@ -169,7 +127,7 @@ const BUILDERS = {
         ['Routing number', data.routingNumber],
         ['IFSC', data.ifsc]
       ]),
-      qr(data.qr)
+      surfaceElement({ component: 'QRCode', value: data.qr })
     );
     root.append(body);
     return root;
