@@ -105,6 +105,7 @@ export function renderEvaluation(run, phase, actions) {
   const rerun = h('button', 'e-btn e-outline e-small obs-eval__rerun', 'Re-run evaluation', { type: 'button' });
   rerun.addEventListener('click', actions.rerun);
   head.append(rerun);
+  if (run.rerunNote) head.append(h('span', 'obs-eval__score', run.rerunNote, { role: 'note' }));
 
   const tiles = h('div', 'obs-tiles');
   for (const t of report.tiles) tiles.append(tile(t.label, t.value, t.tone));

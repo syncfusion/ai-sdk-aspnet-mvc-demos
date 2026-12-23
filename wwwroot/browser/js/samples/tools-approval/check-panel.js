@@ -79,6 +79,10 @@ export function createCheckPanel(deps) {
   const ask = (request, signal) =>
     new Promise((resolve) => {
       cardHost.replaceChildren();
+      // The card joins the results where it was asked: what already ran stays above it, what follows goes below.
+      resultHost.hidden = false;
+      resultHost.append(cardHost);
+      answerEl = undefined;
       approvalShown = true;
       const card = createElement('div', { className: 'ta-card', attrs: { 'data-state': 'pending', role: 'group', 'aria-label': `Approval for ${request.toolName}` } });
       const chip = createElement('span', { className: 'ta-chip', text: 'Awaiting approval', attrs: { 'data-state': 'pending' } });
@@ -171,7 +175,7 @@ export function createCheckPanel(deps) {
     const badge = createElement('span', { className: 'ta-badge', attrs: { 'data-tone': view.tone } });
     badge.append(icon(view.icon, 16), view.badge);
     const outcomeHead = createElement('div', { className: 'ta-outcome__head' });
-    outcomeHead.append(badge, createElement('h3', { className: 'ta-outcome__title', text: view.title }));
+    outcomeHead.append(badge, createElement('h3', { className: 'ta-outcome__title', text: `${view.title}: ${o.toolName}` }));
     const text = o.kind === 'blocked' ? `Blocked by policy: ${o.text}` : o.kind === 'invalid' ? `Rejected: invalid arguments. ${o.text}` : o.text;
     const body = createElement('p', { className: 'ta-outcome__text' });
     body.append(createElement('code', { text: o.toolName }), ' \u2013 ', text);
@@ -198,7 +202,7 @@ export function createCheckPanel(deps) {
       resultHost.append(answerEl);
     }
     answer += delta;
-    answerEl.textContent = answer;
+    answerEl.textContent += delta;
   };
 
   const showFailure = (message) => {
