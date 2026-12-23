@@ -49,17 +49,28 @@
     <link rel="stylesheet" id="ej2-dark" href="@Url.Content("~/styles/material3-dark.css")" integrity="@Assets.Integrity("styles/material3-dark.css")" crossorigin="anonymous" media="not all" onerror="sfLoadFailed('styles/material3-dark.css', '@Want("styles/material3-dark.css")')" />
     <link rel="stylesheet" href="@Url.Content("~/browser/main.css")" />
     <link rel="stylesheet" href="@Url.Content("~/browser/shell.css")" />
-    @* One bundle with every EJ2 package on the global `ej` (44 MB); it must load before the app modules. *@
-    <script src="@Url.Content("~/scripts/ej2.min.js")" integrity="@Assets.Integrity("scripts/ej2.min.js")" crossorigin="anonymous" onerror="sfLoadFailed('scripts/ej2.min.js', '@Want("scripts/ej2.min.js")')"></script>
+    @* One bundle with every EJ2 package on the global `ej` (44 MB); deferred, so the page shows first; it still runs before the app modules. *@
+    <script defer src="@Url.Content("~/scripts/ej2.min.js")" integrity="@Assets.Integrity("scripts/ej2.min.js")" crossorigin="anonymous" onerror="sfLoadFailed('scripts/ej2.min.js', '@Want("scripts/ej2.min.js")')"></script>
     <ejs-scripts></ejs-scripts>
     @if (!string.IsNullOrWhiteSpace(license))
     {
-        <script>
+        @* A module, so it runs after the deferred EJ2 bundle and before the app module. *@
+        <script type="module">
             if (globalThis.ej?.base?.registerLicense) {
                 ej.base.registerLicense(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(license)));
             }
         </script>
     }
+    <!-- The saved theme, before the first paint; the app applies the same choice again when it starts. -->
+    <script>
+      (function () {
+        var c = 'system';
+        try { c = localStorage.getItem('sb-theme') || c; } catch (e) {}
+        var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.classList.toggle('e-dark-mode', dark);
+      })();
+    </script>
 </head>
 <body>
     @RenderBody()
