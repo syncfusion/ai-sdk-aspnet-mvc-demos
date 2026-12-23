@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="@Url.Content("~/browser/shell.css")" />
     @* One bundle with every EJ2 package on the global `ej` (44 MB); it must load before the app modules. *@
     <script src="@Url.Content("~/scripts/ej2.min.js")" integrity="@Assets.Integrity("scripts/ej2.min.js")" crossorigin="anonymous" onerror="sfLoadFailed('scripts/ej2.min.js', '@Want("scripts/ej2.min.js")')"></script>
+    <ejs-scripts></ejs-scripts>
     @if (!string.IsNullOrWhiteSpace(license))
     {
         <script>
